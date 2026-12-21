@@ -28,7 +28,7 @@ Pada tugas TP3 ini, program dikembangkan dengan menambahkan atribut `mana`, vali
 
 Berikut merupakan hasil program Character Manager yang dijalankan melalui Visual Studio Code.
 
-![Screenshot Output Character Manager](docs/screenshot-TP03output.png)
+![Screenshot Output Character Manager](TP03output.png)
 
 Screenshot menampilkan:
 
