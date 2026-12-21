@@ -95,13 +95,13 @@ Informasi yang diberikan meliputi nama karakter, role, dan level. Properti ini m
 
 Screenshot berikut menunjukkan tampilan aplikasi sebelum penerapan tema TP10.
 
-![Screenshot sebelum TP10](screenshot/TP10-sebelum-v03.png)
+![Screenshot sebelum TP10](screenshot/sebelum-TP10.png)
 
 #### Tampilan Sesudah — Character Manager v0.4
 
 Screenshot berikut menunjukkan tampilan aplikasi setelah penerapan AppTheme dan Mini-Challenge TP10.
 
-![Screenshot sesudah TP10](screenshot/TP10-sesudah-v04.png)
+![Screenshot sesudah TP10](screenshot/sesudah-TP10.png)
 
 ### F. Analisis Properti dan MVC
 
