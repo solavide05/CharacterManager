@@ -9,44 +9,44 @@ public class Main {
 
     public static void main(String[] args) {
 
-        ArrayList<Character> characters = new ArrayList<>();
-
-        // DATA KARAKTER
-        characters.add(
-                new Character("Arjuna", CharacterType.WARRIOR, 5)
-        );
-
-        characters.add(
-                new Character("Merlin", CharacterType.MAGE, 3)
-        );
-
-        characters.add(
-                new Character("Athena", CharacterType.ARCHER, 4)
-        );
-
-        characters.add(
-                new Character("Gatotkaca", CharacterType.WARRIOR, 7)
-        );
-
-        characters.add(
-                new Character("Morgana", CharacterType.MAGE, 1)
-        );
-
-        characters.add(
-                new Character("Artemis", CharacterType.ARCHER, 6)
-        );
-
-        characters.add(
-                new Character("Bima", CharacterType.WARRIOR, 8)
-        );
-
-        characters.add(
-                new Character("Circe", CharacterType.MAGE, 2)
-        );
-
-        // MENAMPILKAN APLIKASI
         SwingUtilities.invokeLater(() -> {
 
+            ArrayList<Character> characters = new ArrayList<>();
+
+            // 8 DATA KARAKTER
+            characters.add(
+                new Character("Arjuna", CharacterType.WARRIOR, 5)
+            );
+
+            characters.add(
+                new Character("Merlin", CharacterType.MAGE, 6)
+            );
+
+            characters.add(
+                new Character("Athena", CharacterType.ARCHER, 4)
+            );
+
+            characters.add(
+                new Character("Gatotkaca", CharacterType.WARRIOR, 8)
+            );
+
+            characters.add(
+                new Character("Morgana", CharacterType.MAGE, 5)
+            );
+
+            characters.add(
+                new Character("Robin", CharacterType.ARCHER, 8)
+            );
+
+            characters.add(
+                new Character("Aurora", CharacterType.HEALER, 3)
+            );
+
+            characters.add(
+                new Character("Leonidas", CharacterType.WARRIOR, 7)
+            );
+
+            // MENAMPILKAN MAIN WINDOW
             MainWindow window = new MainWindow(characters);
 
             window.setVisible(true);

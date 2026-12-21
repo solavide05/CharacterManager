@@ -13,9 +13,11 @@
 
 ## 1. Deskripsi Proyek
 
-Character Manager merupakan aplikasi desktop berbasis Java Swing yang digunakan untuk menampilkan dan mengelola data karakter berdasarkan nama, jenis karakter, dan level.
+Character Manager merupakan aplikasi desktop berbasis Java Swing yang digunakan untuk menampilkan data karakter berdasarkan nama, jenis karakter, dan level.
 
-Pada Sprint #5, aplikasi dikembangkan dengan menerapkan Layout Manager, tampilan responsif, serta prinsip Model-View-Controller (MVC). Pengembangan ini bertujuan agar tampilan aplikasi lebih terstruktur, mudah dibaca, dan dapat menyesuaikan ukuran jendela.
+Pada Sprint #5, aplikasi dikembangkan dengan menerapkan Layout Manager, Nested Panels, tampilan responsif, dan konsep Model-View-Controller (MVC).
+
+Pengembangan ini bertujuan menghasilkan tampilan aplikasi yang terstruktur, mudah digunakan, serta dapat menyesuaikan ukuran jendela.
 
 ## 2. Teknologi yang Digunakan
 
@@ -23,10 +25,13 @@ Pada Sprint #5, aplikasi dikembangkan dengan menerapkan Layout Manager, tampilan
 - Java Swing
 - Visual Studio Code
 - Git dan GitHub
-- Layout Manager
-- Konsep Model-View-Controller (MVC)
+- BorderLayout
+- GridLayout
+- BoxLayout
+- JScrollPane
+- Model-View-Controller (MVC)
 
-## 3. Struktur Folder
+## 3. Struktur Folder Proyek
 
 ```text
 CharacterManager/
@@ -46,10 +51,10 @@ CharacterManager/
 │                   ├── AppTheme.java
 │                   └── MainWindow.java
 │
-├── screenshots/
-│   ├── tampilan-awal.png
-│   ├── tampilan-diperlebar.png
-│   └── tampilan-diperkecil.png
+├── screenshot/
+│   ├── TampilanAwal-TP12.png
+│   ├── Diperlebar-TP12.png
+│   └── Diperkecil-TP12.png
 │
 └── README.md
 ```
@@ -58,45 +63,28 @@ CharacterManager/
 
 Aplikasi menggunakan delapan data karakter dengan jenis dan level yang berbeda.
 
-1. **Arjuna**
-   - Jenis: WARRIOR
-   - Level: 5
+| No. | Nama      | Jenis   | Level |
+| --- | --------- | ------- | ----- |
+| 1   | Arjuna    | WARRIOR | 5     |
+| 2   | Merlin    | MAGE    | 3     |
+| 3   | Athena    | ARCHER  | 4     |
+| 4   | Gatotkaca | WARRIOR | 7     |
+| 5   | Morgana   | MAGE    | 1     |
+| 6   | Artemis   | ARCHER  | 6     |
+| 7   | Bima      | WARRIOR | 8     |
+| 8   | Circe     | MAGE    | 2     |
 
-2. **Merlin**
-   - Jenis: MAGE
-   - Level: 3
-
-3. **Athena**
-   - Jenis: ARCHER
-   - Level: 4
-
-4. **Gatotkaca**
-   - Jenis: WARRIOR
-   - Level: 7
-
-5. **Morgana**
-   - Jenis: MAGE
-   - Level: 1
-
-6. **Artemis**
-   - Jenis: ARCHER
-   - Level: 6
-
-7. **Bima**
-   - Jenis: WARRIOR
-   - Level: 8
-
-8. **Circe**
-   - Jenis: MAGE
-   - Level: 2
+Data tersebut digunakan untuk menampilkan kartu karakter, menghitung statistik, dan memperlihatkan legenda jenis karakter.
 
 ## 5. Penerapan Layout Manager
 
-Pada pengembangan ini, aplikasi menggunakan beberapa Layout Manager.
+Aplikasi menggunakan beberapa Layout Manager untuk mengatur posisi dan susunan komponen.
 
 ### A. BorderLayout
 
-BorderLayout digunakan sebagai layout utama pada MainWindow. Komponen dibagi menjadi lima bagian:
+BorderLayout digunakan sebagai layout utama pada MainWindow.
+
+Pembagian wilayahnya adalah:
 
 - **NORTH:** Header dan panel statistik.
 - **CENTER:** Daftar karakter.
@@ -104,23 +92,53 @@ BorderLayout digunakan sebagai layout utama pada MainWindow. Komponen dibagi men
 - **SOUTH:** Status bar dan informasi versi.
 - **WEST:** Tidak digunakan.
 
+Pembagian ini membuat setiap bagian aplikasi memiliki posisi yang jelas.
+
 ### B. GridLayout
 
-GridLayout digunakan pada panel statistik untuk menyusun informasi dalam dua baris dan dua kolom agar tampil teratur.
+GridLayout digunakan pada panel statistik dengan susunan dua baris dan dua kolom.
+
+Informasi yang ditampilkan meliputi:
+
+1. Total karakter.
+2. Rata-rata level.
+3. Level tertinggi.
+4. Jumlah role yang digunakan.
+
+GridLayout dipilih agar setiap kartu statistik memiliki ukuran yang sama.
 
 ### C. BoxLayout
 
-BoxLayout digunakan pada panel legenda untuk menyusun jenis karakter secara vertikal.
+BoxLayout digunakan pada panel legenda dengan orientasi vertikal (`BoxLayout.Y_AXIS`).
+
+Legenda dibuat secara otomatis menggunakan:
+
+```java
+for (CharacterType type : CharacterType.values()) {
+    JLabel chip = new JLabel(type.name());
+
+    // Pengaturan tampilan legenda
+}
+```
+
+Pengaturan jarak menggunakan:
+
+- `Box.createVerticalStrut()` untuk memberikan jarak antar-komponen.
+- `Box.createVerticalGlue()` untuk mengisi ruang kosong pada bagian bawah legenda.
+
+Dengan demikian, legenda dapat menampilkan seluruh jenis karakter berdasarkan enum CharacterType.
 
 ### D. JScrollPane
 
-JScrollPane digunakan untuk membungkus panel daftar karakter sehingga daftar tetap dapat diakses ketika ukuran jendela diperkecil.
+JScrollPane digunakan untuk membungkus daftar karakter.
 
-Kartu karakter ditambahkan ke panel daftar, bukan langsung ke JScrollPane.
+Setiap kartu karakter dimasukkan ke dalam panel daftar, kemudian panel tersebut ditempatkan dalam JScrollPane.
+
+Penggunaan JScrollPane memungkinkan daftar karakter tetap dapat diakses ketika jumlah karakter bertambah atau ukuran jendela diperkecil.
 
 ## 6. Panel Tambahan
 
-Panel tambahan yang dibuat adalah **Panel Statistik**.
+Panel tambahan yang digunakan adalah **Panel Statistik**.
 
 Panel ini menampilkan empat informasi utama:
 
@@ -131,11 +149,11 @@ Panel ini menampilkan empat informasi utama:
 
 Panel statistik menggunakan GridLayout dengan susunan dua baris dan dua kolom.
 
-GridLayout dipilih karena setiap informasi memiliki ruang yang sama sehingga tampilannya lebih rapi. FlowLayout tidak dipilih karena susunan komponen dapat berubah mengikuti ruang yang tersedia.
+GridLayout dipilih karena setiap informasi memiliki ruang yang sama sehingga tampilannya lebih konsisten dan teratur.
 
 ## 7. Wireframe Tampilan
 
-Berikut rancangan sederhana susunan tampilan aplikasi:
+Berikut rancangan sederhana susunan antarmuka aplikasi Character Manager.
 
 ```text
 +------------------------------------------------------+
@@ -143,7 +161,7 @@ Berikut rancangan sederhana susunan tampilan aplikasi:
 +------------------------------------------------------+
 |                   PANEL STATISTIK                    |
 |  Total Karakter | Rata-rata Level                    |
-|  Level Tertinggi| Jenis Karakter                     |
+|  Level Tertinggi| Role Digunakan                     |
 +------------------------------------------+-----------+
 |                                          |           |
 |             DAFTAR KARAKTER              |  LEGENDA  |
@@ -164,80 +182,113 @@ Berikut rancangan sederhana susunan tampilan aplikasi:
 
 ## 8. Dokumentasi Screenshot
 
-Tambahkan tiga screenshot hasil aplikasi pada bagian berikut.
+Bagian ini menunjukkan hasil implementasi aplikasi dan pengujian perubahan ukuran jendela.
 
 ### A. Tampilan Awal
 
 Screenshot aplikasi ketika pertama kali dijalankan.
 
-![Tampilan Awal](screenshots/tampilan-awal.png)
+![Tampilan Awal](screenshot/TampilanAwal-TP12.png)
 
-### B. Bukti Screenshot Jendela Diperlebar
+### B. Tampilan Jendela Diperlebar
 
 Screenshot aplikasi setelah ukuran jendela diperlebar.
 
-![Tampilan Jendela Diperlebar](screenshots/tampilan-diperlebar.png)
+![Tampilan Jendela Diperlebar](screenshot/Diperlebar-TP12.png)
 
-### C. Bukti Screenshot Jendela Diperkecil
+### C. Tampilan Jendela Diperkecil
 
-Screenshot aplikasi setelah ukuran jendela diperkecil hingga scrollbar terlihat.
+Screenshot aplikasi setelah ukuran jendela diperkecil.
 
-![Tampilan Jendela Diperkecil](screenshots/tampilan-diperkecil.png)
+![Tampilan Jendela Diperkecil](screenshot/Diperkecil-TP12.png)
 
 ## 9. Pengamatan Responsivitas
 
-### A. Hasil Pengamatan Tampilan Awal
+Pengujian dilakukan dengan mengubah ukuran jendela aplikasi untuk mengetahui bagaimana komponen menyesuaikan ruang yang tersedia.
 
-- Prediksi: Semua komponen terlihat dengan jelas.
-- Hasil pengamatan: Isi sesuai hasil pengujian.
-
-### B. Hasil Pengamatan Jendela Diperlebar
-
-- Prediksi: Ruang komponen menyesuaikan ukuran jendela.
-- Hasil pengamatan: Isi sesuai hasil pengujian.
-
-### C. Hasil Pengamatan Jendela Diperkecil
-
-- Prediksi: Komponen menyesuaikan ruang yang tersedia dan scrollbar terlihat jika diperlukan.
-- Hasil pengamatan: Isi sesuai hasil pengujian.
-- Prediksi: Daftar karakter dapat digulir menggunakan scrollbar.
-- Hasil pengamatan: Isi sesuai hasil pengujian.
+| Kondisi Pengujian | Prediksi | Hasil Pengamatan |
+| ----------------- | -------- | ---------------- |
+| Tampilan awal | Seluruh komponen utama terlihat. | Diisi berdasarkan hasil pengujian. |
+| Jendela diperlebar | Area daftar karakter memperoleh ruang horizontal lebih besar. | Diisi berdasarkan hasil pengujian. |
+| Jendela diperkecil | Area tampilan menjadi lebih sempit dan scrollbar dapat digunakan jika diperlukan. | Diisi berdasarkan hasil pengujian. |
+| Penggunaan scrollbar | Daftar karakter tetap dapat diakses melalui scrollbar. | Diisi berdasarkan hasil pengujian. |
 
 ## 10. Analisis Nested Panels
 
-Nested panels adalah teknik menyusun beberapa panel di dalam panel lain untuk membagi tampilan aplikasi menjadi beberapa bagian.
+Nested Panels merupakan teknik menyusun beberapa panel di dalam panel lainnya untuk membagi antarmuka aplikasi menjadi bagian-bagian yang lebih terorganisasi.
 
-Pada aplikasi Character Manager, panel utama menggunakan BorderLayout. Di dalamnya terdapat panel header, panel statistik, panel daftar karakter, panel legenda, dan status bar.
+Pada Character Manager, panel utama menggunakan BorderLayout. Di dalamnya terdapat:
 
-Penggunaan nested panels membuat susunan komponen lebih teratur dan memudahkan pengaturan setiap bagian tampilan. Selain itu, setiap panel dapat menggunakan Layout Manager yang berbeda sesuai kebutuhan.
+- Panel header.
+- Panel statistik.
+- Panel daftar karakter.
+- Panel legenda.
+- Panel status.
+
+Setiap panel dapat menggunakan Layout Manager yang berbeda sesuai kebutuhan.
+
+Penggunaan Nested Panels membuat struktur antarmuka lebih terorganisasi, memudahkan pengaturan komponen, dan membantu proses pengembangan aplikasi.
 
 ## 11. Analisis Pemilihan Layout
 
-Panel statistik menggunakan GridLayout karena empat informasi perlu ditampilkan dengan ukuran dan susunan yang sama. Layout ini membuat tampilan lebih konsisten.
+Pemilihan Layout Manager disesuaikan dengan kebutuhan setiap bagian aplikasi.
 
-FlowLayout tidak dipilih untuk panel statistik karena posisi komponen dapat berpindah ketika ukuran jendela berubah. Untuk panel legenda, BoxLayout lebih sesuai karena jenis karakter disusun secara vertikal.
+**BorderLayout** digunakan sebagai layout utama karena dapat membagi tampilan menjadi beberapa wilayah.
 
-## 12. Penerapan MVC
+**GridLayout** digunakan pada panel statistik karena setiap kartu informasi perlu memiliki ukuran yang sama.
 
-Aplikasi menggunakan konsep Model-View-Controller (MVC).
+**BoxLayout** digunakan pada legenda karena jenis karakter disusun secara vertikal.
 
-- **Model:** Menyimpan dan mengelola data karakter, seperti Character, CharacterType, dan CharacterManager.
-- **View:** Menampilkan antarmuka aplikasi menggunakan MainWindow dan AppTheme.
-- **Controller:** Mengatur hubungan antara data dan tampilan sesuai kebutuhan aplikasi.
+**JScrollPane** digunakan agar daftar karakter tetap dapat diakses ketika ruang tampilan terbatas.
 
-Pemisahan ini membuat kode lebih mudah dipelihara dan dikembangkan. Contohnya, tampilan daftar karakter dapat diganti menggunakan JTable tanpa harus mengubah struktur utama data karakter pada Model.
+Pemilihan layout yang sesuai membantu menghasilkan tampilan aplikasi yang lebih terstruktur dan mudah digunakan.
+
+## 12. Penerapan Model-View-Controller (MVC)
+
+Aplikasi Character Manager menerapkan konsep Model-View-Controller (MVC) untuk memisahkan pengelolaan data dan tampilan aplikasi.
+
+### A. Model
+
+Model bertanggung jawab terhadap data dan aturan karakter.
+
+Kelas yang digunakan:
+
+- `Character.java`
+- `CharacterType.java`
+- `CharacterManager.java`
+
+### B. View
+
+View bertanggung jawab menampilkan antarmuka aplikasi.
+
+Kelas yang digunakan:
+
+- `MainWindow.java`
+- `AppTheme.java`
+
+### C. Controller
+
+Controller bertugas mengatur interaksi antara Model dan View.
+
+Pemisahan tanggung jawab dalam MVC membantu kode lebih mudah dipelihara, diuji, dan dikembangkan.
+
+Contohnya, tampilan daftar karakter dapat dikembangkan menggunakan JTable tanpa harus mengubah struktur utama data karakter pada Model.
 
 ## 13. Penggunaan revalidate() dan repaint()
 
-`revalidate()` digunakan untuk meminta Swing menghitung ulang tata letak komponen setelah terjadi perubahan.
+Dalam Java Swing, `revalidate()` dan `repaint()` memiliki fungsi yang berbeda.
 
-`repaint()` digunakan untuk meminta Swing menggambar ulang tampilan komponen.
+**revalidate()** digunakan untuk meminta Swing menghitung ulang tata letak komponen setelah terjadi perubahan struktur komponen.
 
-Keduanya diperlukan ketika komponen ditambahkan atau diubah setelah jendela aplikasi ditampilkan agar perubahan dapat terlihat dengan benar.
+**repaint()** digunakan untuk meminta Swing menggambar ulang tampilan komponen.
+
+Keduanya berguna ketika komponen ditambahkan, dihapus, atau diubah setelah aplikasi ditampilkan agar perubahan dapat diperbarui dengan benar.
 
 ## 14. Link Dokumentasi Analisis
 
-Dokumentasi analisis TP12 dibuat dalam Google Docs dengan pembahasan mengenai Layout Manager, BorderLayout, GridLayout, BoxLayout, JScrollPane, dan prinsip MVC.
+Dokumentasi analisis AP16 TP12 dibuat dalam Google Docs.
+
+Dokumen tersebut membahas Layout Manager, BorderLayout, GridLayout, BoxLayout, JScrollPane, Nested Panels, dan prinsip Model-View-Controller.
 
 **Link Google Docs:**
 
@@ -245,11 +296,13 @@ Dokumentasi analisis TP12 dibuat dalam Google Docs dengan pembahasan mengenai La
 
 ## 15. Kesimpulan
 
-Melalui Sprint #5, aplikasi Character Manager dikembangkan dengan menerapkan beberapa Layout Manager untuk menghasilkan tampilan yang lebih terstruktur dan responsif.
+Melalui Sprint #5, aplikasi Character Manager dikembangkan dengan menerapkan beberapa Layout Manager untuk menghasilkan antarmuka yang lebih terstruktur.
 
-Penggunaan BorderLayout, GridLayout, BoxLayout, dan JScrollPane membantu mengatur komponen sesuai fungsinya. Penambahan panel statistik juga memberikan informasi tambahan mengenai data karakter.
+Penggunaan BorderLayout, GridLayout, BoxLayout, dan JScrollPane membantu mengatur komponen sesuai fungsinya.
 
-Selain itu, penerapan konsep MVC membantu memisahkan pengelolaan data dengan tampilan aplikasi sehingga program lebih mudah dikembangkan dan dipelihara.
+Penambahan panel statistik memberikan informasi tambahan mengenai data karakter, sedangkan legenda role membantu pengguna mengenali jenis karakter.
+
+Selain itu, penerapan konsep MVC membantu memisahkan pengelolaan data dan tampilan aplikasi sehingga program lebih mudah dikembangkan dan dipelihara.
 
 ---
 
